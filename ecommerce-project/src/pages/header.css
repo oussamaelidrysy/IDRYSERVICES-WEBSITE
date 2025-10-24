@@ -1,5 +1,5 @@
 .header {
-  background-color: rgb(8, 79, 45);
+  background-color: rgb(8, 132, 241);
   color: white;
   padding-left: 15px;
   padding-right: 15px;
@@ -39,7 +39,8 @@
 }
 
 .header .logo {
-  height: 26px;
+  height: 36px;
+  border-radius: 4px;
   margin-top: 1px;
 }
 

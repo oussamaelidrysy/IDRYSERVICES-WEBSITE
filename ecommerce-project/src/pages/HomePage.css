@@ -155,3 +155,166 @@
   height: 34px;
   margin-top: 1px;
 }
+a{
+  margin-right: 20px;
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+}
+/* ...existing code... */
+
+.header .middle-section {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    gap: 0; /* spacing handled by sizing so gaps remain consistent */
+}
+
+.header .middle-section a {
+    flex: 1 1 0;            /* each link gets equal width */
+    text-align: center;     /* centers text inside each equal slot */
+    font-size: clamp(14px, 1.6vw, 20px); /* responsive font: min 14px, scales with viewport, max 20px */
+    padding: 0.5rem 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* prevents overflow if screen is very small */
+}
+
+/* small-screen tweak */
+@media (max-width: 480px) {
+    .header .middle-section a {
+        font-size: 13px;
+        padding: 0.35rem 0;
+    }
+}
+
+
+.header .middle-section {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    gap: 0; /* spacing handled by sizing so gaps remain consistent */
+}
+
+.header .middle-section a {
+    flex: 1 1 0;            /* each link gets equal width */
+    text-align: center;     /* centers text inside each equal slot */
+    font-size: clamp(14px, 1.6vw, 20px); /* responsive font: min 14px, scales with viewport, max 20px */
+    padding: 0.5rem 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* prevents overflow if screen is very small */
+}
+
+/* small-screen tweak */
+@media (max-width: 480px) {
+    .header .middle-section a {
+        font-size: 13px;
+        padding: 0.35rem 0;}
+    }
+/* ...existing code... */
+
+.home-page .hero {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  /* make the hero responsive in height while staying full width */
+  min-height: clamp(220px, 35vh, 520px);
+  display: block;
+}
+
+.home-page .realisation-1 {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover; /* crop nicely while filling space */
+}
+
+/* subtle grey theme overlay */
+.home-page .hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(128, 128, 128, 0.28); /* light grey tint */
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* centered title */
+.home-page .hero-text {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: clamp(18px, 3.5vw, 40px);
+  text-shadow: 0 2px 6px rgba(0,0,0,0.45);
+  width: min(90%, 900px); /* will be 90% of viewport up to 900px */
+  max-width: 900px;      /* cap the width on large screens */
+  margin: 0 auto;        /* center the text block */
+  box-sizing: border-box;
+  word-break: break-word; 
+}
+
+/* ensure header middle links remain layout-consistent with hero */
+@media (max-width: 480px) {
+  .home-page .hero {
+    min-height: 180px;
+  }
+  .home-page .hero-text {
+    font-size: 14px;
+    padding: 0.6rem;
+  }
+}
+/* ...existing code... */
+.home-page .hero {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  /* make the hero responsive in height while staying full width */
+  min-height: clamp(220px, 35vh, 520px);
+  /* shorter hero: min 160px, scales with viewport, max 360px */
+  min-height: clamp(160px, 28vh, 360px);
+  /* prevent the hero from becoming too tall on very large screens */
+  max-height: 870px;
+  display: block;
+}
+/* ...existing code... */
+/* ...existing code... */
+
+/* hover/focus color for top-bar links beside the logo */
+.header .middle-section a:hover,
+.header .middle-section a:focus {
+  color: #0b3d91;
+  transition: color 150ms ease;
+}
+/* ...existing code... */
+
+.header .middle-section a {
+    flex: 1 1 0;            /* each link gets equal width */
+    text-align: center;     /* centers text inside each equal slot */
+    font-size: clamp(14px, 1.6vw, 20px); /* responsive font */
+    padding: 0.5rem 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    /* enable smooth grow effect on hover */
+    display: block;                     /* keep as block for flex layout */
+    transition: color 150ms ease, transform 160ms ease;
+    transform-origin: center;
+}
+
+/* hover/focus: change color and slightly scale up the text */
+.header .middle-section a:hover,
+.header .middle-section a:focus {
+  color: #0b3d91;
+  transform: scale(1.06); /* slight enlargement */
+  outline: none;
+}
+
+/* ...existing code... */
