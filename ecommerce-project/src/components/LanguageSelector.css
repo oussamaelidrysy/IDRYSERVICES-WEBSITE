@@ -1,0 +1,26 @@
+.language-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.language-selector__label {
+  display: inline-block;
+}
+
+.language-selector select {
+  min-width: 110px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+}
+
+.language-selector select option {
+  color: #111;
+}
