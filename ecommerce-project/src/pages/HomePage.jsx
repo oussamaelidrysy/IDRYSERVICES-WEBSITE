@@ -64,7 +64,7 @@ export function HomePage() {
 
       <div className="home-page">
         <section className="hero">
-          <img className="realisation-1" src="/images/idryservices-porte.jpeg" alt={t('home.realizationsTitle')} />
+          <img className="realisation-1" src="/images/communication-acceil.jpeg" alt={t('home.realizationsTitle')} />
           <div className="hero-overlay" aria-hidden="true" />
           <div className="hero-text">
             <div className="hero-title">{t('home.heroTitle')}</div>

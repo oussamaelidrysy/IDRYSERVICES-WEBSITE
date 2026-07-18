@@ -2,19 +2,28 @@ import './LanguageSelector.css';
 import { useLanguage } from '../i18n/useLanguage';
 
 export function LanguageSelector() {
-  const { language, setLanguage, t } = useLanguage();
+  const { language, setLanguage } = useLanguage();
 
   return (
-    <label className="language-selector">
-      <span className="language-selector__label">{t('language.select')}</span>
-      <select
-        value={language}
-        onChange={(event) => setLanguage(event.target.value)}
-        aria-label={t('language.select')}
+    <div className="language-selector">
+      <button 
+        className={`lang-btn ${language === 'fr' ? 'active' : ''}`} 
+        onClick={() => setLanguage('fr')}
       >
-        <option value="en">{t('language.english')}</option>
-        <option value="ar">{t('language.arabic')}</option>
-      </select>
-    </label>
+        FR
+      </button>
+      <button 
+        className={`lang-btn ${language === 'ar' ? 'active' : ''}`} 
+        onClick={() => setLanguage('ar')}
+      >
+        AR
+      </button>
+      <button 
+        className={`lang-btn ${language === 'en' ? 'active' : ''}`} 
+        onClick={() => setLanguage('en')}
+      >
+        EN
+      </button>
+    </div>
   );
 }

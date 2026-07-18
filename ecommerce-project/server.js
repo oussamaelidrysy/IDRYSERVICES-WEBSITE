@@ -2,15 +2,23 @@ import express from 'express';
 import nodemailer from 'nodemailer';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import process from 'process';
 
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = Number(process.env.PORT) || 5000;
 const rawCorsOrigin = process.env.CORS_ORIGIN || 'http://localhost:5173,http://localhost:4173';
 const corsOrigin = rawCorsOrigin === '*'
   ? '*'
   : rawCorsOrigin.split(',').map((origin) => origin.trim()).filter(Boolean);
+
+const escapeHtml = (value) => String(value)
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;')
+  .replace(/'/g, '&#39;');
 
 app.use(cors({ origin: corsOrigin }));
 app.use(express.json());
@@ -37,9 +45,14 @@ app.get('/api/test', (req, res) => {
 
 app.post('/api/send-email', async (req, res) => {
   try {
-    const { name, email, phone, subject, message } = req.body;
+    const { name, email, phone, subject, message } = req.body || {};
+    const cleanName = String(name || '').trim();
+    const cleanEmail = String(email || '').trim();
+    const cleanPhone = String(phone || '').trim();
+    const cleanSubject = String(subject || '').trim();
+    const cleanMessage = String(message || '').trim();
 
-    if (!name || !email || !subject || !message) {
+    if (!cleanName || !cleanEmail || !cleanSubject || !cleanMessage) {
       return res.status(400).json({
         success: false,
         error: 'Please fill all required fields',
@@ -48,9 +61,22 @@ app.post('/api/send-email', async (req, res) => {
 
     const recipient = process.env.CONTACT_TO || process.env.EMAIL_USER;
 
+    if (!recipient) {
+      return res.status(500).json({
+        success: false,
+        error: 'Email recipient is not configured',
+      });
+    }
+
     if (!transporter) {
       console.log('Email service is not configured. Message payload:');
-      console.log({ name, email, phone, subject, message });
+      console.log({
+        name: cleanName,
+        email: cleanEmail,
+        phone: cleanPhone,
+        subject: cleanSubject,
+        message: cleanMessage,
+      });
 
       return res.status(200).json({
         success: true,
@@ -61,29 +87,29 @@ app.post('/api/send-email', async (req, res) => {
     await transporter.sendMail({
       from: process.env.EMAIL_USER,
       to: recipient,
-      subject: `New contact message: ${subject}`,
+      subject: `New contact message: ${cleanSubject}`,
       html: `
         <h2>New contact message</h2>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Phone:</strong> ${phone || 'Not provided'}</p>
-        <p><strong>Subject:</strong> ${subject}</p>
+        <p><strong>Name:</strong> ${escapeHtml(cleanName)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(cleanEmail)}</p>
+        <p><strong>Phone:</strong> ${cleanPhone ? escapeHtml(cleanPhone) : 'Not provided'}</p>
+        <p><strong>Subject:</strong> ${escapeHtml(cleanSubject)}</p>
         <p><strong>Message:</strong></p>
-        <p>${String(message).replace(/\n/g, '<br>')}</p>
+        <p>${escapeHtml(cleanMessage).replace(/\n/g, '<br>')}</p>
       `,
     });
 
     await transporter.sendMail({
       from: process.env.EMAIL_USER,
-      to: email,
+      to: cleanEmail,
       subject: 'Confirmation - We received your message',
       html: `
         <h2>Thank you for contacting us</h2>
-        <p>Hello ${name},</p>
+        <p>Hello ${escapeHtml(cleanName)},</p>
         <p>We have received your message and will get back to you soon.</p>
-        <p><strong>Subject:</strong> ${subject}</p>
+        <p><strong>Subject:</strong> ${escapeHtml(cleanSubject)}</p>
         <p><strong>Message:</strong></p>
-        <p>${String(message).replace(/\n/g, '<br>')}</p>
+        <p>${escapeHtml(cleanMessage).replace(/\n/g, '<br>')}</p>
       `,
     });
 

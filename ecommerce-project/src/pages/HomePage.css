@@ -524,6 +524,14 @@ a {
   z-index: 0;
 }
 
+@media (max-width: 675px) {
+  .contact-hero {
+    flex-direction: column;
+    padding: 20px 0;
+    height: auto;
+  }
+}
+
 .contact-hero__content {
   position: relative;
   z-index: 2;
@@ -564,6 +572,13 @@ a {
   height: auto;
   object-fit: contain;
   display: block;
+}
+
+@media (max-width: 675px) {
+  .big-logo {
+    width: 60%;
+    margin-bottom: 20px;
+  }
 }
 
 /* ========== CONTACT INFO SECTION ========== */
