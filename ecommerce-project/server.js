@@ -7,11 +7,14 @@ import process from 'process';
 dotenv.config();
 
 const app = express();
-const PORT = Number(process.env.PORT) || 5000;
-const rawCorsOrigin = process.env.CORS_ORIGIN || 'http://localhost:5173,http://localhost:4173';
-const corsOrigin = rawCorsOrigin === '*'
-  ? '*'
-  : rawCorsOrigin.split(',').map((origin) => origin.trim()).filter(Boolean);
+const PORT = Number(process.env.PORT) || 5001;
+// ADD THIS
+app.use(cors({
+  origin: process.env.CORS_ORIGIN 
+    ? process.env.CORS_ORIGIN.split(',').map(s => s.trim()) 
+    : ['http://localhost:5173', 'http://127.0.0.1:5173'],
+  credentials: true
+}));
 
 const escapeHtml = (value) => String(value)
   .replace(/&/g, '&amp;')
@@ -20,7 +23,6 @@ const escapeHtml = (value) => String(value)
   .replace(/"/g, '&quot;')
   .replace(/'/g, '&#39;');
 
-app.use(cors({ origin: corsOrigin }));
 app.use(express.json());
 
 const hasEmailConfig = Boolean(process.env.EMAIL_USER && process.env.EMAIL_PASS);
@@ -126,6 +128,9 @@ app.post('/api/send-email', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`Backend started on http://localhost:${PORT}`);
-});
+// Replace your app.listen block at the bottom of server.js with this:
+if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL) {
+  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+}
+
+module.exports = app;

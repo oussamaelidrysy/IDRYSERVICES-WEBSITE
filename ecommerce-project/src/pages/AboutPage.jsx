@@ -57,15 +57,15 @@ export function AboutPage() {
       <section className="blueGround">
         <div className="TopSection">
           <span>
-            <img src="/images/building-logo.png" alt="" />
+            <img src="/images/construction-idryservices.jpg" alt="" />
             <p>{t('about.services.construction')}</p>
           </span>
           <span>
-            <img src="/images/house-logo.png" alt="" />
+            <img src="/images/architecture.jpg" alt="" />
             <p>{t('about.services.architecture')}</p>
           </span>
           <span>
-            <img src="/images/decoration-logo.png" alt="" />
+            <img src="/images/decoration.jpg" alt="" />
             <p>{t('about.services.decoration')}</p>
           </span>
         </div>
@@ -85,15 +85,15 @@ export function AboutPage() {
 
         <div className="BottomSection">
           <span>
-            <img src="/images/location-logo.png" alt="" />
+            <img src="/images/location.webp" alt="" />
             <p>{t('shared.location')}</p>
           </span>
           <span>
-            <img src="/images/dollar-logo.png" alt="" />
+            <img src="/images/bestvalue.jpg" alt="" />
             <p>{t('about.introPoints.bestPrice')}</p>
           </span>
           <span>
-            <img src="/images/group-logo.png" alt="" />
+            <img src="/images/team.jpg" alt="" />
             <p>{t('about.introPoints.skilledTeam')}</p>
           </span>
         </div>
@@ -153,11 +153,11 @@ export function AboutPage() {
           <div className="coord">
             <strong>{t('shared.phone')} :</strong>
             <div className="phone-numbers">
-              <span>+212 662-410203</span>
+              <span>+212 661-783868</span>
               <span>+212 631-584519</span>
             </div>
           </div>
-          <div className="coord"><strong>{t('shared.email')} :</strong> <span>IDRYServices@gmail.com</span></div>
+          <div className="coord"><strong>{t('shared.email')} :</strong> <span>idryservices@gmail.com</span></div>
           <div className="coord"><strong>{t('shared.site')} :</strong> <span>Idryservices.com</span></div>
           <div className="coord"><strong>{t('shared.linkedin')} :</strong> <span>IDRYServices</span></div>
         </div>

@@ -1,5 +1,5 @@
 export const translations = {
-  fr: {
+fr: {
     language: {
       select: 'Langue',
       english: 'Anglais',
@@ -24,58 +24,69 @@ export const translations = {
       loading: 'Chargement...',
     },
     home: {
-      heroTitle: 'IDRYSERVICES',
-      heroCta: 'Découvrir',
-      aboutTitle: 'À propos de nous',
-      aboutText: "L'expertise à votre service",
+      title: 'IdryServices - Accueil',
+      heroTitle: 'Aménagement professionnel et design d\'intérieur pour vos espaces',
+      heroCta: 'En savoir plus',
+      aboutTitle: 'Qui sommes-nous ?',
+      aboutText:
+        'Besoin d\'accompagnement pour vos projets ? Envie d\'améliorer votre communication, votre visibilité ou votre image de marque ? IDRYSERVICES est là pour vous. Notre équipe d\'experts vous accompagne de la première idée jusqu\'à la livraison finale et vous propose des services créatifs tels que la création de logo, l\'identité visuelle, la charte graphique et des outils de communication.',
       aboutButton: 'En savoir plus',
-      servicesTitle: 'Nos Services',
-      servicesText: 'Nous offrons une gamme complète de services.',
-      realizationsTitle: 'Nos Réalisations',
+      servicesTitle: 'Nos services',
+      servicesText:
+        'L\'agence offre plusieurs services et vous accompagne tout au long du processus de création de votre projet. Nous travaillons sur la création de logo, l\'identité visuelle, le graphisme et le déploiement de vos supports de communication.',
+      feature1Title: 'Création 3D',
+      feature1Text: 'Création de logo professionnel et d\'identité visuelle.',
+      feature2Title: 'Communication',
+      feature2Text: 'Stratégies et contenus pour augmenter votre visibilité.',
+      feature3Title: 'Aménagement et mobilier',
+      feature3Text: 'Planification d\'espaces professionnels esthétiques et fonctionnels.',
+      realizationsTitle: 'Nos réalisations',
       showMore: 'Voir plus',
       showLess: 'Voir moins',
       allRealizations: 'Toutes les réalisations',
-      interested: 'Intéressé par <span>nos services</span> ?',
+      interested: 'Intéressé par nos <span>services</span> ?',
       contactPrompt: 'Contactez-nous ici :',
       contactButton: 'Contactez-nous',
-      contactsTitle: 'Contacts',
+      contactsTitle: 'Coordonnées',
       phone: 'Téléphone',
       email: 'Email',
-      site: 'Site',
+      site: 'Site web',
       linkedin: 'LinkedIn',
     },
     about: {
       title: 'IdryServices - À propos',
       heroEyebrow: 'IdryServices',
       heroWelcome: 'Bienvenue',
-      heroTitle: 'Construire votre vision',
-      heroText: 'Entreprise de construction',
-      heroButton: 'Nous contacter',
+      heroTitle: 'Nous construisons votre vision',
+      heroText:
+        'IdryServices est une entreprise spécialisée dans la construction, les travaux publics, la menuiserie et l\'aménagement d\'intérieur.',
+      heroButton: 'Contactez-nous',
       services: {
         construction: 'Construction',
         architecture: 'Architecture',
         decoration: 'Décoration',
       },
-      introTitle: 'Une entreprise de construction complète',
-      introText: "Avec un effort continu et un fort investissement dans le développement, Carlintechs offre des services complets d'ingénierie, d'architecture et de construction.",
-      introHighlight: 'Confiez-nous votre projet et nous le réaliserons.',
+      introTitle: 'Nous sommes une entreprise de construction clé en main',
+      introText:
+        'Avec un effort continu et un fort investissement dans le développement, IdryServices propose des services complets d\'ingénierie, d\'architecture et de construction pour les environnements bâtis et naturels en utilisant des techniques et technologies modernes. Basée à Rabat, l\'entreprise gère l\'ensemble du processus de construction ou de rénovation, des plans d\'architecture et de béton armé jusqu\'à l\'analyse, la planification, la coordination, la supervision et le contrôle qualité. Nous garantissons un résultat de haute qualité qui répond pleinement à vos besoins.',
+      introHighlight: 'Confiez votre projet à notre entreprise et nous le concrétiserons.',
       introPoints: {
         skilledTeam: 'Équipe qualifiée et expérimentée',
-        bestPrice: 'Le meilleur prix sur le marché',
+        bestPrice: 'Meilleur rapport qualité-prix du marché',
       },
-      expertiseTitle: 'Notre expertise : Résidentiel, Industriel et Commercial',
+      expertiseTitle: 'Notre expertise : résidentiel, industriel et commercial',
       expertiseCards: {
         villas: {
           title: 'Villas & Maisons',
-          text: 'Notre entreprise se distingue par la qualité et l\'expérience. Nous pouvons réaliser votre rêve. Contactez-nous dès maintenant pour un devis.',
+          text: 'Notre entreprise de construction se distingue par sa qualité et son expertise. Nous pouvons transformer votre rêve en réalité. Contactez-nous dès maintenant pour un devis.',
         },
         industrial: {
-          title: 'Bâtiments Industriels',
-          text: 'Nous excellons dans la construction industrielle. Contactez-nous dès maintenant pour un devis.',
+          title: 'Bâtiments industriels',
+          text: 'Nous nous distinguons dans la construction industrielle et pouvons transformer votre rêve en réalité. Contactez-nous dès maintenant pour un devis.',
         },
         commercial: {
-          title: 'Espaces Commerciaux',
-          text: 'Nous excellons dans la construction commerciale. Contactez-nous dès maintenant pour un devis.',
+          title: 'Espaces commerciaux',
+          text: 'Nous nous distinguons dans la construction commerciale et pouvons transformer votre rêve en réalité. Contactez-nous dès maintenant pour un devis.',
         },
       },
     },
@@ -188,7 +199,7 @@ export const translations = {
       },
       introTitle: 'We are a turnkey construction company',
       introText:
-        'With continuous effort and strong investment in development, Carlintechs offers complete engineering, architecture, and construction services for built and natural environments using modern techniques and technologies. Based in Rabat, the company handles the full process of construction or renovation, from architecture and reinforced concrete plans to analysis, scheduling, coordination, supervision, and quality control. We guarantee a high-quality result that fully matches your needs.',
+        'With continuous effort and strong investment in development, IdryServices offers complete engineering, architecture, and construction services for built and natural environments using modern techniques and technologies. Based in Rabat, the company handles the full process of construction or renovation, from architecture and reinforced concrete plans to analysis, scheduling, coordination, supervision, and quality control. We guarantee a high-quality result that fully matches your needs.',
       introHighlight: 'Trust your project to our company and we will make it real.',
       introPoints: {
         skilledTeam: 'Skilled and experienced team',
@@ -318,7 +329,7 @@ export const translations = {
       },
       introTitle: 'نحن شركة بناء متكاملة من البداية إلى النهاية',
       introText:
-        'بفضل الجهد المستمر والاستثمار الكبير في التطوير، تقدم Carlintechs خدمات شاملة في الهندسة والمعمار والبناء للبيئات المبنية والطبيعية باستخدام تقنيات حديثة. تتكفل شركتنا في الرباط بجميع مراحل البناء أو الترميم، من المخططات المعمارية والخرسانة المسلحة إلى التحليل والجدولة والتنسيق والإشراف ومراقبة الجودة. نضمن لك نتيجة عالية الجودة تلبي احتياجاتك بالكامل.',
+        'بفضل الجهد المستمر والاستثمار الكبير في التطوير، تقدم IdryServices خدمات شاملة في الهندسة والمعمار والبناء للبيئات المبنية والطبيعية باستخدام تقنيات حديثة. تتكفل شركتنا في الرباط بجميع مراحل البناء أو الترميم، من المخططات المعمارية والخرسانة المسلحة إلى التحليل والجدولة والتنسيق والإشراف ومراقبة الجودة. نضمن لك نتيجة عالية الجودة تلبي احتياجاتك بالكامل.',
       introHighlight: 'أوكل مشروعك إلينا وسنجعله حقيقة.',
       introPoints: {
         skilledTeam: 'فريق كفء وذو خبرة',

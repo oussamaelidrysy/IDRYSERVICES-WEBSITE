@@ -188,8 +188,8 @@ export function HomePage() {
         <section className="contact-info-section">
           <h3 className="contact-title">Coordonnées</h3>
 
-          <div className="coord"><strong>{t('home.phone')} :</strong> <span>+212 662-410203</span></div>
-          <div className="coord"><strong>{t('home.email')} :</strong> <span>IDRYServices@gmail.com</span></div>
+          <div className="coord"><strong>{t('home.phone')} :</strong> <span>+212 661-783868</span></div>
+          <div className="coord"><strong>{t('home.email')} :</strong> <span>idryservices@gmail.com</span></div>
           <div className="coord"><strong>{t('home.site')} :</strong> <span>Idryservices.com</span></div>
           <div className="coord"><strong>{t('home.linkedin')} :</strong> <span>IDRYServices</span></div>
 

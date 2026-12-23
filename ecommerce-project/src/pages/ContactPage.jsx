@@ -58,35 +58,41 @@ export function ContactPage() {
     };
 
     const handleSubmit = async (e) => {
-        e.preventDefault();
-        setIsSubmitting(true);
-        setErrorMessage('');
+  e.preventDefault();
+  setIsSubmitting(true);
+  setErrorMessage('');
 
-        try {
-          const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:5000';
-          const response = await fetch(`${apiBase}/api/send-email`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(formData),
-          });
+  try {
+    const response = await fetch('/api/send-email', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(formData),
+    });
 
-          const data = await response.json();
+    // Safely parse JSON response
+    let data = {};
+    const contentType = response.headers.get('content-type');
+    if (contentType && contentType.includes('application/json')) {
+      data = await response.json();
+    } else {
+      const errorText = await response.text();
+      throw new Error(errorText || `Server error (${response.status})`);
+    }
 
-          if (!response.ok || !data.success) {
-            throw new Error(data.error || 'Failed to send message');
-          }
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || 'Failed to send message.');
+    }
 
-          setSubmitted(true);
-          setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
-          setTimeout(() => setSubmitted(false), 3000);
-        } catch (error) {
-          setErrorMessage(error.message || 'Failed to send message');
-        } finally {
-          setIsSubmitting(false);
-        }
-    };
+    setSubmitted(true);
+  } catch (err) {
+    console.error('Submission error:', err);
+    setErrorMessage(err.message || 'An error occurred while sending your message.');
+  } finally {
+    setIsSubmitting(false);
+  }
+};
 
     return (
     <>
@@ -204,7 +210,7 @@ export function ContactPage() {
                   <div className="info-icon">📞</div>
                   <div className="info-content">
                     <h3>{t('contact.phone')}</h3>
-                    <p>+212 662-410203</p>
+                    <p>+212 661-783868</p>
                     <p>+212 631-584519</p>
                   </div>
                 </div>
@@ -213,7 +219,7 @@ export function ContactPage() {
                   <div className="info-icon">✉️</div>
                   <div className="info-content">
                     <h3>{t('contact.email')}</h3>
-                    <p><a href="mailto:IDRYServices@gmail.com">IDRYServices@gmail.com</a></p>
+                    <p><a href="mailto:idryservices@gmail.com">idryservices@gmail.com</a></p>
                   </div>
                 </div>
 

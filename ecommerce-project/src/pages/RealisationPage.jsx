@@ -132,11 +132,11 @@ export function RealisationPage() {
             <div className="coord">
               <strong>{t('shared.phone')} :</strong>
               <div className="phone-numbers">
-                <span>+212 662-410203</span>
+                <span>+212 661-783868</span>
                 <span>+212 631-584519</span>
               </div>
             </div>
-            <div className="coord"><strong>{t('shared.email')} :</strong> <span>IDRYServices@gmail.com</span></div>
+            <div className="coord"><strong>{t('shared.email')} :</strong> <span>idryservices@gmail.com</span></div>
             <div className="coord"><strong>{t('shared.site')} :</strong> <span>Idryservices.com</span></div>
             <div className="coord"><strong>{t('shared.linkedin')} :</strong> <span>IDRYServices</span></div>
           </div>
